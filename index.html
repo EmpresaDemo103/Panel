@@ -4011,6 +4011,7 @@ kioscosHtml = function (A) {
     if (!k.urlFuera) return;
     h = h.split('value="' + esc(k.url) + '"').join('value="' + esc(k.urlFuera) + '"').split('href="' + esc(k.url) + '"').join('href="' + esc(k.urlFuera) + '"');
   });
+  if (!A.github) return h;
   var x = '<div class="editor" id="kqFuera" style="margin-top:12px"><b>📷 Escanear el gafete en vivo (como en el cine)</b>' +
     '<div class="sub">Google no deja usar la cámara en vivo dentro de sus páginas. Para eso la página del kiosko se pone en GitHub Pages (gratis): los datos siguen yendo directo del aparato a tu Google.</div>' +
     (A.kioskoFuera ? '<div class="confirma">✅ Los kioscos abren <b>' + esc(A.kioskoFuera) + '</b>. Si cambiaste algo, vuelve a abrir el enlace en cada aparato.</div>' : '') +
@@ -4483,7 +4484,7 @@ PINTA.ajustes = function (r) {
   _pintaAjustes13c(r);
   var A = r.ajustes, dueno = estado.ses && estado.ses.dueno;
   if (!dueno) return;
-  var h = '<div class="caja form" id="panelFuera"><h2>🌐 Panel sin la barra azul de Google</h2>' +
+  var h = !A.github ? '' : '<div class="caja form" id="panelFuera"><h2>🌐 Panel sin la barra azul de Google</h2>' +
     '<div class="sub">Igual que el kiosko: pones el panel en GitHub Pages y se ve como una app, sin el aviso de Google arriba. Los enlaces que da el bot con /panel abren esa página; usuario y contraseña funcionan igual. El enlace de Google sigue sirviendo de respaldo.</div>' +
     (A.panelFuera ? '<div class="confirma">✅ Los enlaces de /panel abren <b>' + esc(A.panelFuera) + '</b></div>' : '') +
     '<ol class="sub" style="margin:6px 0 6px 18px;padding:0"><li>Descarga el archivo con el botón de abajo (se llama index.html).</li><li>En GitHub crea otro repositorio (por ejemplo «panel») y súbelo; luego Settings → Pages → main → Save.</li><li>Pega aquí la dirección (https://tuusuario.github.io/panel/) y guarda.</li></ol>' +
@@ -5894,7 +5895,7 @@ var AJ_REGLAS = [
   ['asistencia', '', 'asistencia|al checar|comida|horas extra|ley de horas extra|festivos'],
   ['nomina', '', 'nómina|reglas de pago|reportes|contpaqi|prestaciones de ley|bono de puntualidad|registros patronales'],
   ['avisos', '', 'avisos a encargados|avisos|asistente'],
-  ['sistema', '', 'modo demostración|respaldos|respaldo|estado de la hoja|panel sin la barra|claves del bot|espacio en drive|archivo semanal|licencia'],
+  ['sistema', '', 'solo soporte|modo demostración|respaldos|respaldo|estado de la hoja|panel sin la barra|claves del bot|espacio en drive|archivo semanal|licencia'],
   ['acerca', '', 'acerca de']
 ];
 var AJ14 = { cat: '', busca: '' };
